@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JobShield AI — Is this job real?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1024;--bg2:#161936;--fg:#ece8f7;--mut:#9b98b8;--card:#171a3a;--line:#2a2e5c;--uv:#9b7bff;--bad:#ff5c7a;--ok:#3ddbb0;--warn:#ffc35c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1fb;--bg2:#e8e4f7;--fg:#161936;--mut:#5d5a80;--card:#fff;--line:#d5d0ee;--uv:#6d4aff;--bad:#d81e46;--ok:#0a9a76;--warn:#b7791f}}
+:root[data-theme="light"]{--bg:#f3f1fb;--bg2:#e8e4f7;--fg:#161936;--mut:#5d5a80;--card:#fff;--line:#d5d0ee;--uv:#6d4aff;--bad:#d81e46;--ok:#0a9a76;--warn:#b7791f}
+:root[data-theme="dark"]{--bg:#0e1024}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--uv);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 22px 'Bricolage Grotesque';display:flex;gap:10px;align-items:center;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px 8px 14px 14px;background:linear-gradient(135deg,var(--uv),var(--ok));display:inline-block}
+nav .r{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--mut)}
+nav a{text-decoration:none}nav a:hover{color:var(--fg)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:36px 0 90px}
+.hero h1{font-size:clamp(40px,6vw,78px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--bad);text-decoration:underline wavy var(--bad) 3px;text-underline-offset:9px}
+.hero p{color:var(--mut);font-size:18px;max-width:46ch;margin:24px 0 32px}
+.btn{background:var(--uv);color:#fff;border:0;border-radius:14px;padding:14px 26px;font:600 16px 'Instrument Sans';cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--uv)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--fg);margin-left:8px}
+.hint{font-size:13px;color:var(--mut);margin-top:18px}
+/* UV paper */
+.paper{position:relative;background:#f4f1e8;color:#23214a;border-radius:6px;padding:30px 30px 34px;transform:rotate(1.6deg);box-shadow:0 40px 80px -30px #000,0 0 0 1px #0002;font:500 15.5px/1.75 'Instrument Sans';cursor:crosshair;touch-action:none;user-select:none}
+.paper h3{font-size:24px;margin-bottom:2px;color:#1c1a3f}
+.paper small{color:#77739a}
+.paper .rev{position:absolute;inset:0;padding:30px 30px 34px;pointer-events:none;color:transparent;-webkit-mask-image:radial-gradient(circle 110px at var(--x,50%) var(--y,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 110px at var(--x,50%) var(--y,50%),#000 55%,transparent 100%)}
+.paper .rev h3,.paper .rev small{color:transparent}
+.paper .rev mark{background:#ff2d55;color:#fff;border-radius:2px;padding:0;box-shadow:0 0 0 2px #ff2d55,0 0 18px #ff2d55aa}
+.paper mark{background:none;color:inherit}
+.paper .tag{position:absolute;right:-14px;top:-16px;background:var(--ok);color:#062;font:800 12px 'Bricolage Grotesque';padding:6px 12px;border-radius:99px;transform:rotate(6deg)}
+/* sections */
+section{padding:70px 0}
+.sec-h{font-size:clamp(30px,4vw,48px);font-weight:800;max-width:20ch}
+.sec-p{color:var(--mut);max-width:58ch;margin:14px 0 36px}
+.lab{display:grid;grid-template-columns:1fr 1.05fr;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:500}
+input,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px}
+textarea{min-height:180px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:1px dashed var(--line);background:none;color:var(--fg);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--uv)}
+.res{min-height:520px;display:flex;flex-direction:column}
+.empty{margin:auto;text-align:center;color:var(--mut);max-width:30ch}
+.empty b{display:block;font:800 26px 'Bricolage Grotesque';color:var(--fg);margin-bottom:8px}
+.scan{margin:auto;text-align:center}
+.scan .bar{width:220px;height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin:18px auto 0}
+.scan .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--uv),var(--ok));animation:ld 1.7s ease-out forwards}
+@keyframes ld{to{width:100%}}
+.top{display:flex;gap:22px;align-items:center}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font:800 40px 'Bricolage Grotesque'}
+.verd{font:800 28px 'Bricolage Grotesque';line-height:1.1}
+.sub{color:var(--mut);font-size:14px;margin-top:6px}
+.bars{margin:22px 0 8px;display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.bars span{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bars span i{display:block;height:100%;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.finds{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;max-height:210px;overflow:auto}
+.finds li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 12px;border-radius:10px;background:var(--bg)}
+.finds b{font-family:'Bricolage Grotesque';white-space:nowrap}
+.hl{background:var(--bg);border-radius:12px;padding:14px;font-size:14px;line-height:1.8;margin-top:14px;max-height:120px;overflow:auto;white-space:pre-wrap}
+.hl mark.bad{background:#ff5c7a33;color:var(--bad);border-radius:4px;padding:0 3px;font-weight:600}
+.hl mark.good{background:#3ddbb033;color:var(--ok);border-radius:4px;padding:0 3px}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:var(--mut)}
+pre{background:var(--bg);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;margin:8px 0 0}
+.hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--mut)}
+.hist span{border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.pipe:before{content:"";position:absolute;left:8%;right:8%;top:32px;height:2px;background:repeating-linear-gradient(90deg,var(--uv) 0 10px,transparent 10px 20px);background-size:20px 2px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:20px 0}}
+.node{text-align:center;padding:0 8px;position:relative}
+.node .d{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:800 22px 'Bricolage Grotesque';color:var(--uv);cursor:pointer;transition:.2s}
+.node:hover .d,.node.on .d{background:var(--uv);color:#fff;transform:translateY(-6px)}
+.node h3{font-size:17px}.node p{font-size:13px;color:var(--mut);margin:6px 0 0}
+.stack{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stack .card h3{font-size:20px;margin-bottom:8px}.stack .card p{margin:0;color:var(--mut);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero,.lab{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr 1fr;row-gap:30px}.pipe:before{display:none}.stack{grid-template-columns:1fr}nav .r a{display:none}.paper{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top"><i></i>JobShield AI</a>
+<div class="r"><a href="#lab">Scan a posting</a><a href="#arch">How it runs</a><button class="tbtn" id="theme" aria-label="Toggle theme">Light / Dark</button></div></nav>
+
+<header class="hero" id="top">
+<div>
+<h1>That “dream job” might be <em>a trap.</em></h1>
+<p>Paste any job posting. JobShield checks the words, the contact details and the company behind it, then gives you a trust score with the reasons — before you apply or pay anyone.</p>
+<a class="btn" href="#lab">Check a posting</a><a class="btn ghost" href="#arch">See how it works</a>
+<div class="hint">Try it now: move your cursor over the posting — a UV lamp reveals what a scammer hopes you skip.</div>
+</div>
+<div class="paper" id="paper" aria-label="Sample fake job posting with hidden red flags revealed by a UV light">
+<span class="tag">Hiring!</span>
+<div class="base" id="pbase"></div><div class="rev" id="prev" aria-hidden="true"></div>
+</div>
+</header>
+
+<section id="lab">
+<h2 class="sec-h">The trust lab</h2>
+<p class="sec-p">Everything runs in your browser for this demo — nothing you paste is uploaded or stored on a server.</p>
+<div class="lab">
+<form class="card" id="f" autocomplete="off">
+<div class="chips"><button type="button" class="chip" data-s="fake">Load a scam example</button><button type="button" class="chip" data-s="real">Load a genuine example</button><button type="button" class="chip" data-s="clear">Clear</button></div>
+<label for="t">Job posting text</label><textarea id="t" required placeholder="Paste the full job description here…"></textarea>
+<div class="row2"><div><label for="c">Company name</label><input id="c" placeholder="e.g. Northwind Labs"></div><div><label for="e">Contact email</label><input id="e" placeholder="hr@company.com"></div></div>
+<label for="u">Posting link (optional)</label><input id="u" placeholder="https://…">
+<button class="btn" style="margin-top:20px;width:100%" type="submit">Scan posting</button>
+</form>
+<div class="card res" id="res" aria-live="polite"><div class="empty"><b>Your verdict appears here</b>Load an example or paste your own posting, then press Scan.</div></div>
+</div>
+</section>
+
+<section id="arch">
+<h2 class="sec-h">Built to run at job-board scale</h2>
+<p class="sec-p">Reference cloud design (a Phase 2 concept, not a final choice): every posting flows through a small, observable pipeline so platforms can call it before a listing goes live. Tap a stage.</p>
+<div class="pipe" id="pipe"></div>
+<div class="stack">
+<div class="card"><h3>Ships safely</h3><p>Containerised service with automated tests, CI/CD and one-click rollback, so a bad scoring rule never stays live.</p></div>
+<div class="card"><h3>Stays fast</h3><p>Rules run first and heavier language checks only when needed, keeping a verdict inside a couple of seconds.</p></div>
+<div class="card"><h3>Stays fair and private</h3><p>Every score lists its reasons, small genuine employers get a path to verify, and posting data is kept minimal.</p></div>
+</div>
+</section>
+
+<footer><span>JobShield AI — Team Alpha Squad · Cloud &amp; DevOps · SoI Innovation Projects AY2026-27</span><span>A screening aid, not a legal verdict. When unsure, verify with the company directly.</span></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* theme */
+$('theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0e1024';r.dataset.theme=d?'light':'dark'};
+/* hero UV paper */
+const fake='<h3>GlobalEdge Solutions</h3><small>Data Entry Executive · Work From Home</small><br><br>#URGENT#HIRING!! Earn #₹40,000 per week# from your phone. #No interview needed#. Confirm your seat with a #₹1,500 refundable registration fee#. Send your details to HR on #WhatsApp# today. #Limited seats#, hurry!';
+const mk=(s,on)=>s.replace(/#([^#]+)#|#URGENT#/g,(m,a)=>on?'<mark>'+(a||'URGENT')+'</mark>':(a||'URGENT')).replace('#URGENT#','URGENT');
+$('pbase').innerHTML=fake.replace(/#URGENT#/,'URGENT ').replace(/#([^#]+)#/g,'$1');
+$('prev').innerHTML=fake.replace(/#URGENT#/,'<mark>URGENT</mark> ').replace(/#([^#]+)#/g,'<mark>$1</mark>');
+const P=$('paper');let touched=false;
+const mv=(x,y)=>{const b=P.getBoundingClientRect();P.style.setProperty('--x',x-b.left+'px');P.style.setProperty('--y',y-b.top+'px')};
+P.addEventListener('pointermove',e=>{touched=true;mv(e.clientX,e.clientY)});
+(function sweep(t){if(!touched){const b=P.getBoundingClientRect();P.style.setProperty('--x',(.5+.42*Math.sin(t/1400))*b.width+'px');P.style.setProperty('--y',(.5+.4*Math.sin(t/900+1))*b.height+'px');requestAnimationFrame(sweep)}})(0);
+/* rules */
+const FREE=/^(gmail|yahoo|outlook|hotmail|rediffmail|proton|ymail)\./;
+const R=[
+{g:'Payment',l:'Asks you to pay a fee or deposit',w:-35,re:/(registration|security|training|processing|kit|joining)\s*(fee|amount|charges?|deposit)|refundable|pay\s*(rs\.?|₹|inr)\s*\d+|send\s+money/gi},
+{g:'Channel',l:'Moves the chat to WhatsApp/Telegram',w:-18,re:/whatsapp|telegram|wa\.me|t\.me\//gi},
+{g:'Channel',l:'Uses a free email instead of a company email',w:-15,fn:x=>FREE.test(x.dom)},
+{g:'Identity',l:'Email domain matches the company name',w:15,fn:x=>x.dom&&!FREE.test(x.dom)&&x.slug&&x.dom.replace(/[^a-z]/g,'').includes(x.slug),good:1},
+{g:'Identity',l:'Email domain does not match the company',w:-12,fn:x=>x.dom&&!FREE.test(x.dom)&&x.slug&&!x.dom.replace(/[^a-z]/g,'').includes(x.slug)},
+{g:'Identity',l:'No company name given',w:-8,fn:x=>!x.co},
+{g:'Identity',l:'Link points to an official careers page',w:12,fn:x=>/(careers|jobs\.|greenhouse\.io|lever\.co|workday|linkedin\.com\/jobs)/i.test(x.url),good:1},
+{g:'Identity',l:'Link is shortened or on a risky domain',w:-14,fn:x=>/(bit\.ly|tinyurl|cutt\.ly|rb\.gy|\.xyz|\.top|\.click|\.work)(\/|$|\?)/i.test(x.url)},
+{g:'Language',l:'Pressure words (urgent, limited seats…)',w:-14,re:/urgent(ly)?|immediate joining|limited seats?|hurry|apply now|guaranteed|100% placement/gi},
+{g:'Language',l:'Skips the interview',w:-16,re:/no interview( needed| required)?|without (an )?interview|direct joining/gi},
+{g:'Language',l:'Unrealistic earnings promise',w:-18,re:/earn\s*(rs\.?|₹)?\s*[\d,]{4,}\s*(per|\/|a)\s*(day|week)|(₹|rs\.?)\s*[\d,]{5,}\s*(per|\/)\s*(day|week)|easy money|work from home[^.]{0,30}earn/gi},
+{g:'Language',l:'Too much shouting in capitals',w:-8,fn:x=>{const L=x.text.replace(/[^A-Za-z]/g,'');return L.length>30&&(x.text.replace(/[^A-Z]/g,'').length/L.length)>.28}},
+{g:'Content',l:'Too short and vague to judge',w:-10,fn:x=>x.words<40},
+{g:'Content',l:'Lists responsibilities and requirements',w:10,re:/responsibilit|requirement|qualification|you will|skills/gi,good:1},
+{g:'Content',l:'Describes a real interview process',w:8,re:/interview|assessment|technical round|hr round/gi,good:1},
+{g:'Content',l:'Applications only via a Google Form',w:-8,re:/forms\.gle|docs\.google\.com\/forms/gi}
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function analyse(text,co,email,url){
+ const dom=(email.split('@')[1]||'').toLowerCase(),slug=(co.toLowerCase().split(/\s+/)[0]||'').replace(/[^a-z]/g,'');
+ const x={text,co:co.trim(),email,url,dom,slug,words:text.trim().split(/\s+/).filter(Boolean).length};
+ const hits=[],spans=[];
+ R.forEach(r=>{let on=false;
+  if(r.re){r.re.lastIndex=0;let m;while((m=r.re.exec(text))){on=true;spans.push([m.index,m.index+m[0].length,r.good?'good':'bad']);if(m[0].length===0)r.re.lastIndex++}}
+  else on=r.fn(x);
+  if(on)hits.push(r)});
+ const raw=50+hits.reduce((a,h)=>a+h.w,0),score=Math.max(0,Math.min(100,raw));
+ const G={};['Payment','Channel','Identity','Language','Content'].forEach(g=>G[g]=Math.max(0,Math.min(100,72+2*hits.filter(h=>h.g===g).reduce((a,h)=>a+h.w,0))));
+ spans.sort((a,b)=>a[0]-b[0]);let out='',p=0;
+ spans.forEach(s=>{if(s[0]<p)return;out+=esc(text.slice(p,s[0]))+'<mark class="'+s[2]+'">'+esc(text.slice(s[0],s[1]))+'</mark>';p=s[1]});
+ return{score,hits,G,html:out+esc(text.slice(p)),words:x.words};
+}
+const V=s=>s>=72?['Likely genuine','var(--ok)','Nothing alarming found. Still confirm on the official careers page.']:s>=45?['Proceed with caution','var(--warn)','Some warning signs. Verify the company before sharing documents.']:['Likely a scam','var(--bad)','Do not pay or share ID. Report the posting to the platform.'];
+/* samples */
+const S={fake:['URGENT HIRING!! Work from home data entry. Earn ₹40,000 per week, no interview needed. Pay ₹1,500 refundable registration fee to confirm your seat. Contact HR on WhatsApp +91 90000 00000. Limited seats, apply now!','GlobalEdge Solutions','hr.globaledge@gmail.com','bit.ly/3xJobs'],
+real:['Software Engineer Intern — Northwind Labs. You will build and test backend services with our platform team over six months. Responsibilities: write clean, reviewed code in Python, fix bugs, and help improve our deployment pipeline. Requirements: final-year B.E./B.Tech student, solid data structures, comfort with Git and basic SQL. Selection: online assessment, one technical round and one HR round with the hiring manager. Stipend is paid monthly by bank transfer. There is no fee at any stage. Apply through our careers portal.','Northwind Labs','careers@northwindlabs.com','https://northwindlabs.com/careers/sde-intern']};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const s=S[b.dataset.s]||['','','',''];[$('t').value,$('c').value,$('e').value,$('u').value]=s;if(b.dataset.s!=='clear')$('f').requestSubmit()});
+/* history */
+const hist=()=>{try{return JSON.parse(localStorage.getItem('js_hist')||'[]')}catch(e){return[]}};
+const save=h=>{try{localStorage.setItem('js_hist',JSON.stringify(h.slice(0,5)))}catch(e){}};
+/* scan */
+$('f').onsubmit=ev=>{ev.preventDefault();
+ const R_=$('res'),steps=['Reading the posting…','Checking contact details…','Matching scam patterns…','Weighing the evidence…'];let i=0;
+ R_.innerHTML='<div class="scan"><b class="verd" id="st">'+steps[0]+'</b><div class="bar"><i></i></div></div>';
+ const iv=setInterval(()=>{i=Math.min(i+1,3);const e=$('st');if(e)e.textContent=steps[i]},430);
+ setTimeout(()=>{clearInterval(iv);show()},1750);
+ function show(){
+  const co=$('c').value,em=$('e').value.trim(),url=$('u').value.trim(),a=analyse($('t').value,co,em,url),v=V(a.score),C=2*Math.PI*54;
+  const h=hist();h.unshift({s:a.score,c:co||'Unnamed'});save(h);
+  const api=JSON.stringify({trust_score:a.score,verdict:v[0],signals:a.hits.map(x=>({rule:x.l,impact:x.w})),groups:a.G},null,2);
+  R_.innerHTML='<div class="top"><div class="ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" stroke="var(--line)"/><circle id="rg" cx="66" cy="66" r="54" stroke="'+v[1]+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg><div class="n" id="num" style="color:'+v[1]+'">0</div></div><div><div class="verd" style="color:'+v[1]+'">'+v[0]+'</div><div class="sub">'+v[2]+'</div></div></div>'+
+  '<div class="bars">'+Object.keys(a.G).map(k=>'<div>'+k+'<span><i style="width:0" data-w="'+a.G[k]+'%;background:'+(a.G[k]>=70?'var(--ok)':a.G[k]>=45?'var(--warn)':'var(--bad)')+'"></i></span><b>'+a.G[k]+'</b></div>').join('')+'</div>'+
+  '<ul class="finds">'+(a.hits.length?a.hits.map(x=>'<li><span>'+x.l+'</span><b style="color:'+(x.w>0?'var(--ok)':'var(--bad)')+'">'+(x.w>0?'+':'')+x.w+'</b></li>').join(''):'<li><span>No signals matched</span><b>0</b></li>')+'</ul>'+
+  '<div class="hl">'+a.html+'</div>'+
+  '<details><summary>Developer view: API response</summary><pre>'+esc(api)+'</pre></details>'+
+  '<div class="hist">Recent scans: '+h.slice(0,5).map(x=>'<span>'+esc(x.c)+' · '+x.s+'</span>').join('')+'</div>';
+  requestAnimationFrame(()=>{$('rg').style.strokeDashoffset=C*(1-a.score/100);
+   document.querySelectorAll('.bars i').forEach(e=>{const[w,bg]=e.dataset.w.split(';background:');e.style.width=w;e.style.background=bg});
+   let n=0;const t=setInterval(()=>{n+=Math.ceil(a.score/24);if(n>=a.score){n=a.score;clearInterval(t)}$('num').textContent=n},35)});
+ }};
+/* pipeline */
+const N=[['In','Ingest','A posting arrives by API, crawler or shared link.'],['Ex','Extract','Company, contacts, links and pay are pulled out.'],['Ru','Rules','Fast checks for fees, chat apps and fake domains.'],['NL','Language','A text model reads tone and pressure tactics.'],['Sc','Score','Signals combine into one explainable score.'],['Ap','Serve','The verdict returns to the job board in seconds.']];
+$('pipe').innerHTML=N.map((n,i)=>'<div class="node'+(i==2?' on':'')+'" tabindex="0"><div class="d">'+n[0]+'</div><h3>'+n[1]+'</h3><p>'+n[2]+'</p></div>').join('');
+document.querySelectorAll('.node').forEach(n=>{const f=()=>{document.querySelectorAll('.node').forEach(o=>o.classList.remove('on'));n.classList.add('on')};n.onclick=f;n.onkeydown=e=>{if(e.key==='Enter')f()}});
+</script>
+</body>
+</html>
